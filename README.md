@@ -165,21 +165,24 @@ Interactive API documentation is available at **http://127.0.0.1:8000/docs**.
 
 ### Windows desktop app (`HealthMoni.exe`)
 
-HealthMoni can be packaged as a single executable, so users need neither Python nor Node.js:
+HealthMoni ships as a standalone **desktop application**: it opens in its own native window (with its own taskbar icon), not in a browser tab. Users need neither Python nor Node.js.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File packaging\build_exe.ps1
 ```
 
-This builds the dashboard, generates the icon and runs PyInstaller. The result is **`dist\HealthMoni.exe`** (about 25 MB).
+This builds the dashboard, generates the icon and runs PyInstaller. The result is **`dist\HealthMoni.exe`** (about 26 MB).
 
-Running the exe:
+How the app works:
 
-- Starts the local server on `127.0.0.1:8000` (or the next free port) and opens the dashboard in the default browser.
-- Adds a **system-tray icon** with *Open dashboard*, *Open reports folder* and *Quit HealthMoni*. No console window is shown.
-- Launching it again while it is running just reopens the dashboard.
-- Saves reports and settings in `%LOCALAPPDATA%\HealthMoni\`.
-- Needs no administrator rights.
+- The window is rendered by [pywebview](https://pywebview.flowrl.com/) using **Microsoft Edge WebView2**, which is built into Windows 11 and current Windows 10. There's no address bar, browser menu or console.
+- The bundled monitoring service runs inside the app on a private loopback port, chosen once per installation, so the window's storage (terms acceptance, theme) persists. It is never exposed to the network.
+- **Closing the window quits the app.** Launching it again while it is open brings the existing window to the front.
+- Reports, settings and the window's storage are saved in `%LOCALAPPDATA%\HealthMoni\`. Downloading a report (PDF/CSV) opens a standard Windows **Save As** dialog, starting in *Downloads*.
+- No administrator rights are needed.
+- If the WebView2 runtime is missing (rare on older Windows 10), HealthMoni opens the dashboard in the default browser instead and explains how to install WebView2.
+
+Run the desktop app from source with `cd backend && python desktop.py` (requires `pip install -r ..\packaging\requirements-desktop.txt`).
 
 To share it, upload `HealthMoni.exe` to a **GitHub Release**. The exe is not code-signed, so Windows SmartScreen may show *"Windows protected your PC"*: users click **More info → Run anyway**. Removing that warning requires a paid code-signing certificate.
 
