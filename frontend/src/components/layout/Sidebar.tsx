@@ -103,7 +103,7 @@ export function Sidebar({ collapsed, onToggle, onNavigate, mobile = false }: Sid
                   {paused && connection === "live" ? "Paused" : meta.label}
                 </div>
                 <div className="truncate text-[11px] text-fg-subtle">
-                  {connection === "live" && snapshot ? `Sampling every ${snapshot.interval}s` : "Backend 127.0.0.1:8000"}
+                  {connection === "live" && snapshot ? `Sampling every ${snapshot.interval}s` : "Monitoring service offline"}
                 </div>
               </motion.div>
             )}

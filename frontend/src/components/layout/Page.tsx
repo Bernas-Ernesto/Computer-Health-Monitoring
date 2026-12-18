@@ -42,7 +42,7 @@ export function LivePage({
       {!snapshot ? (
         connection === "offline" ? (
           <ErrorState
-            message="The dashboard could not connect to the local monitoring backend at 127.0.0.1:8000. Start it with `python -m app` in the backend folder, then retry."
+            message="HealthMoni could not reach its monitoring service. Try again, or restart HealthMoni. (Running from source? Start the backend with `python -m app` first.)"
             onRetry={reconnect}
           />
         ) : (

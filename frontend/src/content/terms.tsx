@@ -34,7 +34,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
       <ul className="list-disc space-y-1 pl-5">
         <li>All metrics are collected and processed locally by the backend running on your machine.</li>
         <li>HealthMoni does not send your system data to bernas.dev or any third party, and contains no analytics or tracking.</li>
-        <li>Reports and settings are saved as files on your computer. Your browser stores your theme and this acceptance.</li>
+        <li>Reports, settings, your theme and this acceptance are saved only on this computer.</li>
         <li>HealthMoni does not collect usernames, IP or MAC addresses, or the contents of your files.</li>
       </ul>
     ),
