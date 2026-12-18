@@ -1,4 +1,4 @@
-# Builds dist\HealthMoni.exe: a single Windows executable with the backend and dashboard bundled.
+# Builds dist\HealthMoni.exe: a standalone Windows desktop app (native window, backend and dashboard bundled).
 #
 # Usage (from the project root):   powershell -ExecutionPolicy Bypass -File packaging\build_exe.ps1
 # Requires: backend\.venv with requirements installed, Node.js for the frontend build.
@@ -36,7 +36,7 @@ try {
         --collect-submodules uvicorn `
         --collect-submodules websockets `
         --collect-data reportlab `
-        --hidden-import pystray._win32 `
+        --collect-all webview `
         --distpath (Join-Path $Root "dist") `
         --workpath (Join-Path $Root "build\pyinstaller") `
         --specpath (Join-Path $Root "build") `
