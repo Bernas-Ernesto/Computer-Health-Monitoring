@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Backend runtime data (persisted settings)
+backend/data/
+
+# Generated reports contain machine details — keep them out of Git
+reports/*
+!reports/.gitkeep
+
+# Node / frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Tooling
+.deepeval/
+
+# Desktop build output
+/dist/
+/build/
+packaging/healthmoni.ico
+
+# Logs (HealthMoni.exe writes healthmoni.log to %LOCALAPPDATA%, never here)
+*.log
+
+# Secrets / credentials (never commit)
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+secrets.*
+
+# Local AI-assistant settings
+.claude/
